@@ -376,14 +376,24 @@ class IterGen:
             spm.crop(target_char_pos)
 
         # Store the new generation and tokens
-        if self.parse_output_only:
-            new_gen = self.structured_gen[idx][:target_char_pos]
-        else:
-            new_gen = self.structured_gen[idx][len(self.session_prompt):target_char_pos]
-            
+        # FIX (2026-10-08). With parse_output_only=False, structured_gen holds prompt +
+        # generation, and the trace's character offsets count the prompt too (forward()
+        # decodes from start_from=0). The original sliced the prompt off here and then cut
+        # with a prompt-inclusive offset, so after every backward() structured_gen had lost
+        # the prompt, and was '' after backtracking to the start of the generation. forward()
+        # re-decodes the full text on its next token, so this only showed when the caller
+        # stopped right after a backtrack (time limit, giving up) and used structured_gen:
+        # '' crashed model.generate() ("cannot reshape tensor of 0 elements"), and a
+        # prompt-less fragment made the model continue with prose instead of code.
+        new_gen = self.structured_gen[idx][:target_char_pos]
+
         # Find the existing tokens that will be part of the new generation
         self._trace.backtrack_to_char_pos(target_char_pos, keep_trace=keep_trace)
-        chars_len_in_trace = self._trace.current_token.end_char 
+        chars_len_in_trace = self._trace.current_token.end_char
+        if self._trace.current_token.position == -1 and not self.parse_output_only:
+            # The trace root ends at 0, but here the text before the first generated token
+            # is the prompt, which must be kept.
+            chars_len_in_trace = len(self.session_prompt)
 
         # Find the token position in the session tokens to keep
         if self._trace.current_token.position == -1: 
