@@ -4,14 +4,14 @@
   <img width="400" alt="syncode" src="https://github.com/user-attachments/assets/0845333b-8c54-4887-abd0-b4a7550fb8a6" />
 </p>
 
-> **About this branch (`fixes`).** This is the IterGen code used in our MBPP-JS experiments: the `main` branch of [sishen02/itergen](https://github.com/sishen02/itergen) at `9282290`, plus three fixes, one commit each:
+> **About this fork.** This is the IterGen code used in our MBPP-JS experiments: the `main` branch of [sishen02/itergen](https://github.com/sishen02/itergen) at `9282290`, plus four fixes, one commit each:
 >
 > 1. `backward()` keeps the prompt when `parse_output_only=False`.
 > 2. `_is_valid()` encodes the remainder to bytes before `is_valid_prefix`, as `forward()` already does. Without it, every unfinished string is judged invalid.
 > 3. `_is_valid()` accepts an unfinished regular expression that the basic lexer reads as a division.
+> 4. `start()` resets `symbol_pos_maps` for each new prompt.
 >
-> One known issue is not fixed here. `start()` does not reset `symbol_pos_maps`, so a caller that reuses one `IterGen` for several prompts must reset the maps itself:
-> `ig.symbol_pos_maps = [type(m)() for m in ig.symbol_pos_maps]`.
+> Fixes 1 to 3 are exactly the code of our runs. Fix 4 was applied from outside in our harness, right after `start()`, with the same effect.
 
 IterGen enables precise control of text generation by integrating grammar rules and offering three core functions: `forward`, `backward`, and `view`. These functions allow programs to navigate the generation process with fine-grained control while decoding with Large Language Models (LLMs).
 
