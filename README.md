@@ -37,23 +37,6 @@ pip install git+https://github.com/structuredllm/itergen.git
 ```
 
 
-## 📜 Citation
-<p>
-    <a href="https://arxiv.org/abs/2410.07295"><img src="https://img.shields.io/badge/Paper-arXiv-blue"></a>
-</p>
-
-```
-@misc{ugare2024itergeniterativestructuredllm,
-      title={IterGen: Iterative Structured LLM Generation}, 
-      author={Shubham Ugare and Rohan Gumaste and Tarun Suresh and Gagandeep Singh and Sasa Misailovic},
-      year={2024},
-      eprint={2410.07295},
-      archivePrefix={arXiv},
-      primaryClass={cs.SE},
-      url={https://arxiv.org/abs/2410.07295}, 
-}
-```
-
 ## Example: Using IterGen 
 
 ```python
