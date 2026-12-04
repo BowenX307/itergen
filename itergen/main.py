@@ -121,6 +121,11 @@ class IterGen:
         for idx, ip in enumerate(self.inc_parsers):
             ip.reset()
 
+        # The symbol maps live in IterGen, not in the parsers (2173576), so ip.reset() does not
+        # clear them. Without this, positions recorded for earlier prompts stay in the maps, and
+        # forward(unit=...), backward() and view() read them against the new text.
+        self.symbol_pos_maps = [SymbolPosMap() for _ in range(self.num_outputs)]
+
         # Free GPU memory
         torch.cuda.empty_cache()
 
