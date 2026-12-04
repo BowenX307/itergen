@@ -7,8 +7,6 @@ syncode/core/__pycache__
 tmp*
 cache/
 .ipynb_checkpoints/
-case_studies/tot/logs/
 logs/
-case_studies/nlv/out/
 *egg-info/
 build/
